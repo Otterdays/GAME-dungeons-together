@@ -1,0 +1,34 @@
+# OS & Finder
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Logs
+.env
+.env.*
+*.log
+*.tmp
+
+# General Build / Output
+build/
+dist/
+out/
+
+# Game Engine Artifacts (future-proofing for Godot / Unity / Unreal)
+.godot/
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
