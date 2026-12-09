@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/cel_toon.gdshader" id="1_cel"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cel")
+shader_parameter/albedo_color = Color(0.72, 0.66, 0.56, 1)
+shader_parameter/shadow_tint = Color(0.34, 0.32, 0.36, 1)
+shader_parameter/cel_steps = 3.0
+shader_parameter/rim_strength = 0.2
+shader_parameter/rim_color = Color(1, 0.96, 0.86, 1)

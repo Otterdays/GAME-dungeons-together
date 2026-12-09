@@ -3,8 +3,9 @@
 ## 1. High Concept
 - **Title:** Dungeons Together
 - **Genre:** Top-down Co-op Action-RPG / Cozy Town-Life Sim
-- **Players:** 1–4 players (designed co-op first; solo viable with optional NPC companion)
-- **Visual Style:** Charming top-down 3D/2D hybrid (2.5D camera) with crisp cel-shaded characters, props, and environments; warm storybook palette in town, vibrant high-contrast palettes in dungeons.
+- **Players:** 1–4 players (local couch co-op with shared camera + online co-op; solo viable with optional NPC companion)
+- **Visual Style:** HD-2D hybrid—crisp pixel-art character and enemy sprites set inside a charming, cel-shaded 3D lit world with angled top-down camera, soft stepped shadows, and warm storybook lighting.
+- **Engine:** Godot 4
 - **Elevator Pitch:** A cozy, cel-shaded world where you and your friends live in a bustling town and delve into playful, team-driven dungeons—where helping each other, hanging out, and building friendships directly powers your adventures and grows the town.
 
 ---
@@ -28,8 +29,9 @@
 ## 4. World Structure
 
 ### The Overworld & Town (Hub)
-- **Central Hub Town:** A lively, explorable town (Stardew-style daily rhythm) with shops, a blacksmith, a tavern/kitchen, a bounty board, and a customizable **Shared Guildhouse**.
-- **Living Schedule:** Townsfolk follow simple daily routines, offer quests, react to town growth, and host seasonal/milestone festivals.
+- **Central Hub Town:** A lively, explorable town with shops, a blacksmith, a tavern/kitchen, a bounty board, and a customizable **Shared Guildhouse**.
+- **Relaxed Day Cycle:** Free-roam in town with no strict clock or stamina pressure; completing a dungeon run advances the day/evening, refreshing shops, NPC schedules, and town events.
+- **Living Schedule:** Townsfolk shift routines between day and evening, offer quests, react to town growth, and host milestone festivals.
 - **Co-op Town Activities:**
   - **Group Cooking:** Players toss ingredients into a shared pot; timing or ingredient combos boost dungeon buffs.
   - **Town Restoration Projects:** Collective resource donations repair bridges, unlock gardens, open new shops, and visually transform the town.
@@ -68,7 +70,8 @@
 ---
 
 ## 6. Combat & Character Progression
-- **Controls:** Simple, responsive top-down movement, primary attack, dash/dodge, class/weapon skill, and interact/emote.
+- **Combat Feel:** Snappy real-time action-adventure (Zelda-lite) with crisp hit feedback, readable enemy telegraphs, and forgiving co-op combos.
+- **Controls:** Responsive top-down movement, primary attack, dash/dodge, weapon skill, and interact/emote (full gamepad + keyboard/mouse support for couch and online play).
 - **Classless / Gear-Driven Roles:** Swapping weapons changes your role on the fly so friends can easily complement each other:
   - *Sword & Shield* (Frontline / Protector)
   - *Lantern Staff* (Healer / Support buffs)
@@ -79,10 +82,11 @@
 ---
 
 ## 7. Art Direction & Audio
-- **Visuals:**
-  - Top-down 3D environments with angled orthographic/low-FOV perspective (classic 2.5D charm).
-  - Cel-shaded toon shader with crisp outlines, soft stepped shadows, and hand-painted textures.
-  - Expressive, readable character silhouettes with customizable hats, outfits, and accessories.
+- **Visuals (HD-2D Cel-Shaded):**
+  - Pixel-art 2D character, NPC, and monster sprites (with crisp pixel lighting/normals) placed inside 3D environments.
+  - Cel-shaded 3D terrain, buildings, and props with stepped toon shadows, subtle outlines, and warm dynamic lighting.
+  - Angled top-down/low-FOV 3D camera with smooth dynamic framing for local couch co-op (zooming smoothly to keep all players visible).
+  - Expressive pixel silhouettes with customizable hats, outfits, and color palettes.
 - **Audio:**
   - Warm acoustic/folk-inspired town soundtrack (subtle variations by time of day).
   - Upbeat, rhythmic adventure themes in dungeons.
@@ -91,8 +95,9 @@
 ---
 
 ## 8. Technical & Scope Plan (MVP)
+- **Tech Stack:** Godot 4.8 (`MultiplayerSpawner`/`MultiplayerSynchronizer` + ENet/Steam P2P for online; local multi-device input handling + dynamic shared camera for couch co-op).
 - **Target Scope for Vertical Slice / MVP:**
-  - **Multiplayer:** 2–4 player online co-op (host-and-join lobby).
+  - **Multiplayer:** 2–4 player local couch co-op (shared screen) + online host-and-join co-op.
   - **Town:** 1 cozy hub town with 4–5 key NPCs (Blacksmith, Cook, Shopkeeper, Guildmaster), 1 customizable Guildhouse, and 2–3 town upgrade projects.
   - **Dungeon:** 1 complete biome (5–7 room run + 1 boss) with 1–2 light co-op puzzle types.
   - **Weapons:** 3–4 starter weapons supporting clear co-op synergies.
@@ -100,8 +105,16 @@
 
 ---
 
-## 9. Open Questions to Decide Next
-- **Engine:** Godot, Unity, or Unreal? (Godot or Unity both fit cel-shaded 2.5D indie co-op well.)
-- **Camera & Art Pipeline:** Full 3D cel-shaded models, or 2D sprites in a 3D cel-shaded world (HD-2D / *Cult of the Lamb* style)?
-- **Networking Model:** Peer-to-peer / Steam lobby (easy for co-op) vs. dedicated servers?
-- **Day/Night & Stamina:** Strict Stardew-style day clock and stamina bar, or relaxed free-roam time with dungeon runs advancing the day?
+## 9. Locked-In Decisions & Next Steps
+- **Engine:** Godot 4.8 (scaffolded with HD-2D cel-shaded sandbox, dynamic shared camera, local couch co-op input, and ENet host/join lobby)
+- **Visuals:** HD-2D (pixel-art sprites in a cel-shaded, lit 3D world)
+- **Multiplayer:** Local couch co-op (shared screen) + online co-op
+- **Time System:** Relaxed town free-roam; dungeon runs advance day/evening
+- **Combat:** Snappy real-time Zelda-lite action-adventure with forgiving co-op combos
+- **Completed Baseline:**
+  - Godot 4.8 project scaffold (`project.godot`, `autoload/`, `shaders/cel_toon.gdshader`, `scenes/main/`, `scenes/world/sandbox.tscn`, `scenes/player/`, `scenes/camera/coop_camera.tscn`).
+  - Animated HD-2D player: generated 16x24 pixel-art sheet (4 directions x idle/walk), per-player tinting at runtime, dash squash + dust puffs, blob shadow, replicated anim state (`resources/player/adventurer.gd`, `tools/make_player_sprites.py`).
+  - Mossy Ruins courtyard dressing: torches/campfire with flickering pixel flames, ruins (arch, broken/fallen pillars, walls), crates/barrels/rocks, pixel-plant billboards, mottled toon ground (`scenes/props/`, `resources/materials/`, `shaders/ground_grass.gdshader`).
+- **Next Steps:**
+  1. **Flesh out core systems in the GDD:** Detail the Bond perk/XP economy, Synergy Tag matrix, dungeon room templates & co-op puzzles, and town loop (NPC schedules, cooking recipes, Guildhouse upgrades).
+  2. **Expand the Vertical Slice Prototype:** Add Zelda-lite weapon combat (sword swing frames on the existing sprite rig), Synergy Tag combo detonation, and a co-op switch/chest room inside `scenes/world/sandbox.tscn`.

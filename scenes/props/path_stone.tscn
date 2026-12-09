@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_path.tres" id="1_path"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tile"]
+material = ExtResource("1_path")
+size = Vector3(2.6, 0.12, 2.6)
+
+[node name="PathStone" type="Node3D"]
+
+[node name="Tile" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("BoxMesh_tile")

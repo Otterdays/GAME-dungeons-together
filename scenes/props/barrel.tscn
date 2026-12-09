@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_wood.tres" id="1_wood"]
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_metal.tres" id="2_metal"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+material = ExtResource("1_wood")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hoop"]
+material = ExtResource("2_metal")
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_col"]
+height = 1.0
+radius = 0.42
+height = 0.84
+
+[node name="Barrel" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CylinderMesh_body")
+
+[node name="HoopBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("CylinderMesh_hoop")
+
+[node name="HoopTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_hoop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_col")

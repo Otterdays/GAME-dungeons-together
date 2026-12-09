@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_stone.tres" id="1_stone"]
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_stone_dark.tres" id="2_stone"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = ExtResource("1_stone")
+size = Vector3(2.0, 0.35, 2.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stub"]
+material = ExtResource("1_stone")
+size = Vector3(1.4, 0.9, 1.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rubble1"]
+rings = 6
+segments = 10
+radius = 0.24
+height = 0.48
+material = ExtResource("2_stone")
+
+[sub_resource type="SphereMesh" id="SphereMesh_rubble2"]
+rings = 6
+segments = 10
+radius = 0.16
+height = 0.32
+material = ExtResource("2_stone")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_base"]
+size = Vector3(2.0, 0.35, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stub"]
+size = Vector3(1.4, 0.9, 1.4)
+
+[node name="PillarBroken" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+mesh = SubResource("BoxMesh_base")
+
+[node name="Stub" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_stub")
+
+[node name="Rubble1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.2, 0.5)
+mesh = SubResource("SphereMesh_rubble1")
+
+[node name="Rubble2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.14, -0.6)
+mesh = SubResource("SphereMesh_rubble2")
+
+[node name="CollisionBase" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+shape = SubResource("BoxShape3D_base")
+
+[node name="CollisionStub" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_stub")

@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/fire_light.gd" id="1_fire"]
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_wood_dark.tres" id="2_wood"]
+[ext_resource type="ShaderMaterial" path="res://resources/materials/cel_wood.tres" id="3_woodlite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/flames/flame_0.png" id="4_flame"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = ExtResource("2_wood")
+size = Vector3(0.16, 1.5, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cup"]
+material = ExtResource("3_woodlite")
+size = Vector3(0.34, 0.22, 0.34)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_col"]
+height = 1.6
+radius = 0.16
+height = 0.32
+
+[node name="Torch" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_fire")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("BoxMesh_cup")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_col")
+
+[node name="Flame" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 0)
+billboard = 1
+shaded = false
+texture = ExtResource("4_flame")
+texture_filter = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.5
+omni_range = 6.0
+shadow_enabled = false

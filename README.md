@@ -1,8 +1,8 @@
 # Dungeons Together
 
-> **Project Status:** Pre-production / Design Document stage. This repository currently houses the Game Design Document (`GDD.md`) for **Dungeons Together**; no game engine, source code, or playable build exists yet.
+> **Project Status:** Godot 4.8 project with a runnable HD-2D cel-shaded co-op sandbox: animated tinted pixel-art player (4 directions, idle/walk/dash), Mossy Ruins courtyard dressing (torches, campfire, ruins, plants), and a Python pixel-art asset pipeline. Design source of truth is `GDD.md`.
 
-**Dungeons Together** is a 1–4 player top-down (2.5D cel-shaded) **Co-op Action-RPG & Cozy Town-Life Sim**. Players live in a shared hub town, build friendships with each other and townsfolk, and delve into bite-sized, team-driven dungeons where cooperation directly powers combat and town growth.
+**Dungeons Together** is a 1–4 player HD-2D (pixel-art sprites in a cel-shaded, lit 3D world) **Co-op Action-RPG & Cozy Town-Life Sim**. Players live in a shared hub town, build friendships with each other and townsfolk, and delve into bite-sized, team-driven dungeons where cooperation directly powers combat and town growth.
 
 ---
 
@@ -37,40 +37,55 @@
 
 ---
 
-## Usage & Installation
+## Running the Prototype
 
-Because this repository is currently **design documentation only**, there is no executable application, package, or runtime to install.
+### Requirements
+- **Godot 4.8+** (Forward+ renderer)
 
-### Viewing the Project Locally
+### Run Locally
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/Otterdays/dungeons-together.git
    cd dungeons-together
    ```
-2. **Read the Game Design Document:**
-   - Open `GDD.md` in any Markdown viewer, IDE, or on GitHub.
-
-### Future Build Setup
-- Once a game engine and networking stack are selected, build and run instructions for the vertical-slice prototype will be added here.
+2. **Open in Godot 4.8:**
+   - Import `project.godot` in Godot 4.8 and press **F5** (or run `Godot_v4.8-rc1_linux.x86_64 --path .`).
+3. **Controls (Sandbox):**
+   - **P1 (Keyboard):** `WASD` / Arrow keys to move, `Space` to dash, `Q` to emote, `Esc` to return to menu.
+   - **P2+ (Gamepad):** Left Stick to move, `A` to dash, `RB` to emote.
+   - **Online Co-op:** Use **Host Online** and **Join Online** (`127.0.0.1` for local multi-instance testing, port `7777`).
 
 ---
 
 ## Technicals & Roadmap
 
 ### Repository Contents
-- `.gitignore` — Ignores OS, editor, log, and common game-engine build artifacts
+- `project.godot` — Godot 4.8 configuration (HD-2D nearest-neighbor filtering, Forward+, input map, autoloads)
+- `autoload/` — `game_manager.gd`, `input_manager.gd`, `network_manager.gd`
+- `scenes/` — `main/` (lobby), `world/` (cel-shaded sandbox courtyard), `player/` (HD-2D character), `camera/` (dynamic co-op camera), `props/` (torch, campfire, crate, barrel, rocks, pillars, ruin walls, plants), `ui/`
+- `shaders/` — `cel_toon.gdshader` (stepped toon lighting), `ground_grass.gdshader` (toon ground with procedural mottled grass)
+- `resources/materials/` — Shared cel-shaded `.tres` materials (stone, wood, moss, metal, path)
+- `resources/player/adventurer.gd` — Generated pixel-art frame data + runtime tinted sprite-sheet builder
+- `tools/` — Python/PIL asset generators (`make_player_sprites.py`, `make_plant_sprites.py`); regenerate with `python3 tools/<script>.py`
+- `assets/sprites/` — Generated plant & flame PNGs (`plants/`, `flames/`)
 - `GDD.md` — Full Game Design Document (high concept, mechanics, art/audio direction, MVP plan)
-- `README.md` — Project overview, usage instructions, and technical roadmap
+- `AGENTS.md` — Agent context, locked-in decisions, and development roadmap
+- `README.md` — Project overview, run instructions, and roadmap
 
 ### Vertical Slice / MVP Scope
 - **Dungeon:** 1 complete biome (5–7 rooms + 1 boss) with 1–2 co-op puzzle types
 - **Friendship:** Player Bond Tiers 1–2, basic NPC gifting/hearts, and End-of-Run Co-op Recap
-- **Multiplayer:** 2–4 player online co-op (host-and-join lobby)
+- **Multiplayer:** 2–4 player local couch co-op (shared dynamic camera) + online host-and-join co-op
 - **Town:** 1 hub town with 4–5 key NPCs (Blacksmith, Cook, Shopkeeper, Guildmaster), 1 customizable Guildhouse, and 2–3 upgrade projects
 - **Weapons:** 3–4 starter weapons supporting co-op synergies
 
-### Open Technical Decisions
-- **Camera & Art Pipeline:** Full 3D cel-shaded models vs. 2D sprites in a 3D world (HD-2D / *Cult of the Lamb* style)
-- **Day/Night & Stamina:** Strict daily clock/stamina vs. relaxed free-roam time where dungeon runs advance the day
-- **Engine:** Godot vs. Unity vs. Unreal (Godot or Unity noted as strong fits for 2.5D cel-shaded indie co-op)
-- **Networking Model:** Peer-to-peer / Steam lobby vs. dedicated servers
+### Locked-In Technical Decisions
+- **Engine:** Godot 4.8 (`MultiplayerSpawner`/`MultiplayerSynchronizer`, ENet/Steam P2P + local multi-device input)
+- **Camera & Art Pipeline:** HD-2D (pixel-art sprites in a cel-shaded, lit 3D world)
+- **Day/Night & Stamina:** Relaxed free-roam in town; completing a dungeon run advances the day/evening
+- **Combat:** Snappy real-time Zelda-lite action-adventure with forgiving co-op combos
+
+### Next Steps
+1. **Flesh out core design systems:** Detail Bond XP/perks, Synergy Tag matrix, *Mossy Ruins* room/puzzle templates, and town loop (NPCs, cooking, Guildhouse upgrades) in `GDD.md`.
+2. **Vertical Slice Prototype:** Add Zelda-lite weapon combat (sword swing + hit feedback on the new sprite rig), Synergy Tag combo detonation, and a co-op switch/chest room to `scenes/world/sandbox.tscn`.
+3. **Character customization pass:** Hat/outfit dye variants on top of the existing tint pipeline (`resources/player/adventurer.gd`).
