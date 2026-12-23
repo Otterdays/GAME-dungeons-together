@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Dungeons Together Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="50%" stop-color="#101B28"/>
+      <stop offset="100%" stop-color="#0C171E"/>
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="82%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#EA580C" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mossGlow" cx="20%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="70%" stop-color="#F5C454"/>
+      <stop offset="100%" stop-color="#E87873"/>
+    </linearGradient>
+    <linearGradient id="flameOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="60%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+    <linearGradient id="stoneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#94A3B8" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="card">
+      <rect x="0" y="0" width="1200" height="360" rx="24"/>
+    </clipPath>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <!-- Background -->
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <rect width="1200" height="360" fill="url(#mossGlow)"/>
+    <rect width="1200" height="360" fill="url(#fireGlow)"/>
+
+    <!-- Top accent bar -->
+    <rect x="0" y="0" width="1200" height="5" fill="url(#topAccent)"/>
+
+    <!-- Left emblem: shield + crossed flame diamond -->
+    <g transform="translate(72, 96)">
+      <rect x="0" y="0" width="152" height="152" rx="32" fill="#0F172A" stroke="url(#topAccent)" stroke-width="2.5"/>
+      <!-- Minimal mossy stone arch inside emblem -->
+      <path d="M 38 118 L 38 68 A 38 38 0 0 1 114 68 L 114 118" fill="none" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 42 54 Q 56 36 74 36 Q 88 36 98 46" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round"/>
+      <!-- Campfire flame core -->
+      <path d="M 76 58 C 90 74, 96 86, 94 99 C 92 110, 84 116, 76 116 C 68 116, 60 110, 58 99 C 56 86, 62 74, 76 58 Z" fill="url(#flameOuter)" filter="url(#softGlow)"/>
+      <path d="M 76 76 C 83 86, 85 94, 84 101 C 83 107, 80 110, 76 110 C 72 110, 69 107, 68 101 C 67 94, 69 86, 76 76 Z" fill="#FEF9C3"/>
+    </g>
+
+    <!-- Title & Subtitle -->
+    <text x="262" y="152" fill="#F8FAFC" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.2">
+      Dungeons Together
+    </text>
+    <text x="264" y="198" fill="#CBD5E1" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="400">
+      1–4 player HD-2D cel-shaded co-op action-RPG &amp; cozy town-life sim.
+    </text>
+
+    <!-- Accent pills -->
+    <g transform="translate(264, 230)" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">
+      <rect x="0" y="0" width="124" height="32" rx="16" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.55"/>
+      <text x="62" y="21" text-anchor="middle" fill="#7DD3FC">GODOT 4.8</text>
+
+      <rect x="138" y="0" width="144" height="32" rx="16" fill="#1E293B" stroke="#10B981" stroke-opacity="0.55"/>
+      <text x="210" y="21" text-anchor="middle" fill="#6EE7B7">HD-2D CO-OP</text>
+
+      <rect x="296" y="0" width="136" height="32" rx="16" fill="#1E293B" stroke="#F5C454" stroke-opacity="0.55"/>
+      <text x="364" y="21" text-anchor="middle" fill="#FDE68A">1–4 PLAYERS</text>
+    </g>
+
+    <!-- Right-side stylized Mossy Ruins & campfire diorama -->
+    <g transform="translate(868, 52)">
+      <!-- Ruin stone pillars & arch -->
+      <rect x="16" y="102" width="38" height="156" rx="4" fill="url(#stoneGrad)" stroke="#475569" stroke-width="1.5"/>
+      <rect x="236" y="84" width="38" height="174" rx="4" fill="url(#stoneGrad)" stroke="#475569" stroke-width="1.5"/>
+      <!-- Broken top caps -->
+      <rect x="10" y="94" width="50" height="14" rx="3" fill="#475569"/>
+      <rect x="230" y="76" width="50" height="14" rx="3" fill="#475569"/>
+      <!-- Moss drape accents -->
+      <path d="M 10 94 Q 32 82 54 94 L 54 106 Q 40 116 28 106 Q 18 114 10 104 Z" fill="#10B981" fill-opacity="0.82"/>
+      <path d="M 230 76 Q 254 64 280 76 L 280 88 Q 266 96 254 88 Q 242 98 230 86 Z" fill="#34D399" fill-opacity="0.82"/>
+
+      <!-- Courtyard ground plane -->
+      <ellipse cx="146" cy="256" rx="138" ry="20" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+
+      <!-- 4 player-palette pixel-inspired diamond emblems around the campfire -->
+      <rect x="78" y="218" width="18" height="18" rx="4" fill="#F5C454" stroke="#0F172A" stroke-width="2" transform="rotate(45 87 227)"/>
+      <rect x="108" y="232" width="18" height="18" rx="4" fill="#69C2A3" stroke="#0F172A" stroke-width="2" transform="rotate(45 117 241)"/>
+      <rect x="166" y="232" width="18" height="18" rx="4" fill="#E87873" stroke="#0F172A" stroke-width="2" transform="rotate(45 175 241)"/>
+      <rect x="196" y="218" width="18" height="18" rx="4" fill="#948FE3" stroke="#0F172A" stroke-width="2" transform="rotate(45 205 227)"/>
+
+      <!-- Campfire logs -->
+      <rect x="122" y="220" width="48" height="10" rx="5" fill="#78350F" transform="rotate(-14 146 225)"/>
+      <rect x="122" y="220" width="48" height="10" rx="5" fill="#92400E" transform="rotate(14 146 225)"/>
+      <!-- Campfire flame -->
+      <path d="M 146 146 C 166 170, 174 188, 171 206 C 168 220, 158 226, 146 226 C 134 226, 124 220, 121 206 C 118 188, 126 170, 146 146 Z" fill="url(#flameOuter)" filter="url(#softGlow)"/>
+      <path d="M 146 172 C 156 186, 159 197, 157 207 C 155 215, 151 219, 146 219 C 141 219, 137 215, 135 207 C 133 197, 136 186, 146 172 Z" fill="#FEF9C3"/>
+
+      <!-- Drifting fireflies / embers -->
+      <circle cx="118" cy="112" r="3.5" fill="#FDE047" fill-opacity="0.9"/>
+      <circle cx="178" cy="96" r="3" fill="#F59E0B" fill-opacity="0.85"/>
+      <circle cx="148" cy="64" r="2.5" fill="#FEF08A" fill-opacity="0.8"/>
+      <circle cx="88" cy="148" r="3" fill="#6EE7B7" fill-opacity="0.8"/>
+      <circle cx="210" cy="142" r="2.5" fill="#7DD3FC" fill-opacity="0.8"/>
+      <circle cx="66" cy="86" r="2" fill="#6EE7B7" fill-opacity="0.65"/>
+    </g>
+
+    <!-- Inner hairline border -->
+    <rect x="1" y="1" width="1198" height="358" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="2"/>
+  </g>
+</svg>
